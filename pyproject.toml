@@ -1,0 +1,131 @@
+[project]
+name = "bioscopeai-ml-pipeline"
+version = "0.1.0"
+description = "AI-powered classification of paleontological structures in fossil bone samples"
+authors = [
+    {name = "aleksanderbialka",email = "aleksander.bialka@icloud.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11, <3.14"
+keywords = ["machine-learning", "computer-vision", "paleontology", "fossil-analysis"]
+classifiers = [
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "torch (>=2.8.0,<3.0.0)",
+    "torchvision (>=0.23.0,<0.24.0)",
+    "opencv-python (>=4.12.0.88,<5.0.0.0)",
+    "pillow (>=11.3.0,<12.0.0)",
+    "numpy (>=2.0.0,<2.3.0)",
+    "pandas (>=2.3.2,<3.0.0)",
+    "matplotlib (>=3.10.5,<4.0.0)",
+    "seaborn (>=0.13.2,<0.14.0)",
+    "scikit-learn (>=1.7.1,<2.0.0)",
+    "albumentations (>=2.0.8,<3.0.0)",
+    "jupyter (>=1.1.1,<2.0.0)",
+    "ipykernel (>=6.30.1,<7.0.0)",
+    "tqdm (>=4.67.1,<5.0.0)",
+    "python-dotenv (>=1.1.1,<2.0.0)",
+    "tensorflow (>=2.20.0,<3.0.0)",
+    "keras (>=3.11.3,<4.0.0)",
+]
+
+[project.urls]
+repository = "https://github.com/aleksanderbialka/bioscopeai-ml-pipeline"
+
+[tool.poetry]
+package-mode = true
+packages = [
+    { include = "bioscopeai_ml_pipeline" }
+]
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.12.10"
+pytest = "^8.4.1"
+pytest-cov = "^6.2.1"
+mypy = "^1.17.1"
+pre-commit = "^4.3.0"
+
+[tool.poetry.group.deployment.dependencies]
+onnx = "^1.18.0"
+onnxruntime = "^1.22.1"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+######################### Pytest configuration #########################
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--cov=biologicalstructuresclassifier",
+    "--cov-report=html",
+    "--cov-report=term-missing",
+    "--verbose"
+]
+
+######################### Ruff linting and formatting #########################
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+    "Q",  # flake8-quotes
+]
+ignore = [
+    "W291",  # trailing whitespace
+    "E203",  # whitespace before ':'
+    "T201", # print statement found
+]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = 100
+
+[tool.ruff.pydocstyle]
+convention = "google"
+
+[tool.ruff.isort]
+known-first-party = ["bioscopeai_ml_pipeline"]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]  # Allow unused imports in __init__.py
+"tests/*" = ["B011"]      # Allow assert False in tests
